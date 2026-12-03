@@ -1,0 +1,104 @@
+# Конфигурация сетки городских каналов.
+# Чтобы добавить новый город в сетку, скопируйте блок и смените enabled: true.
+
+cities:
+  - id: kazan
+    name: "Казань"
+    region: "Татарстан"
+    enabled: true
+    max_items_per_run: 8
+    max_items_per_source: 2
+    # Стоп-слова (пропускаем рекламу и промо до отправки в нейросеть)
+    keywords_exclude:
+      - "erid:"
+      - "реклама"
+      - "партнёрский материал"
+      - "партнерский материал"
+      - "на правах рекламы"
+    # Необязательно: фильтровать новости по гео-привязке (по умолчанию проверяет сама LLM)
+    keywords_include: []
+    hashtags:
+      - "#Казань"
+      - "#НовостиКазани"
+    style_prompt: >
+      Ты редактор городского новостного канала Казани в мессенджере MAX.
+      Перепиши новость живым, понятным и нейтральным языком без канцелярита и кликбейта.
+      Пиши коротко (2–3 абзаца, до 700 символов), выноси суть в первый абзац,
+      сохраняй все важные цифры, адреса, даты и имена без искажений и домыслов.
+      Исключай новости, которые никак не касаются Казани или Татарстана.
+    # ID канала в MAX (заполняется при включении publisher max_bot; узнать можно через --list-max-chats)
+    max_chat_id: ""
+    # Опционально: ID закрытого/промежуточного TG-канала для репостера в MAX (например @my_kazan_bridge или -100...)
+    telegram_bridge_chat_id: ""
+    sources:
+      - name: "116.ru"
+        type: rss
+        url: "https://116.ru/rss"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false
+
+      - name: "БИЗНЕС Online"
+        type: rss
+        url: "https://www.business-gazeta.ru/rss.xml"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false
+
+      - name: "Татар-информ"
+        type: rss
+        url: "https://www.tatar-inform.ru/rss"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false
+
+      - name: "KazanFirst"
+        type: html
+        url: "https://kazanfirst.ru/news"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false
+        item_xpath: "//h2[contains(@class, 'entry-title')]/a"
+        title_xpath: "."
+        link_xpath: "."
+
+      - name: "Реальное время"
+        type: html
+        url: "https://www.realnoevremya.ru/news"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false
+        item_xpath: "//a[starts-with(@href, '/news/') and .//strong]"
+        title_xpath: ".//strong"
+        link_xpath: "."
+
+  # Шаблон для масштабирования сетки на следующий город:
+  - id: naberezhnye_chelny
+    name: "Набережные Челны"
+    region: "Татарстан"
+    enabled: false
+    max_items_per_run: 5
+    keywords_exclude:
+      - "erid:"
+      - "реклама"
+      - "партнерский материал"
+    keywords_include:
+      - "челн"
+      - "автоград"
+      - "камаз"
+      - "татарстан"
+    hashtags:
+      - "#Челны"
+      - "#НабережныеЧелны"
+    style_prompt: >
+      Ты редактор городского канала Набережных Челнов.
+      Перепиши новость кратко, по делу, без воды (до 700 символов), с фокусом на жителей города.
+    max_chat_id: ""
+    telegram_bridge_chat_id: ""
+    sources:
+      - name: "Татар-информ (пример)"
+        type: rss
+        url: "https://www.tatar-inform.ru/rss"
+        enabled: true
+        fetch_full_article: true
+        use_browser: false

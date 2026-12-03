@@ -1,0 +1,16 @@
+[Unit]
+Description=City News Network Autopilot (MAX / Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/city_news_network
+EnvironmentFile=/opt/city_news_network/.env
+ExecStart=/opt/city_news_network/.venv/bin/python /opt/city_news_network/run_pipeline.py --loop --auto-publish
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+services:
+  # Режим полного автопилота (парсинг -> рерайт -> автопубликация без ручного подтверждения)
+  autopilot:
+    build: .
+    container_name: city_news_autopilot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./ready_posts:/app/ready_posts
+    command: ["python", "run_pipeline.py", "--loop", "--auto-publish"]
+
+  # Альтернатива для режима с предмодерацией в Telegram (раскомментируйте, если нужен вместо autopilot):
+  # moderator:
+  #   build: .
+  #   container_name: city_news_moderator
+  #   restart: unless-stopped
+  #   env_file:
+  #     - .env
+  #   volumes:
+  #     - ./config:/app/config:ro
+  #     - ./data:/app/data
+  #     - ./ready_posts:/app/ready_posts
+  #   command: ["python", "run_moderator.py", "--with-pipeline"]
